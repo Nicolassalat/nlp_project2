@@ -1,0 +1,20 @@
+# uv run wandb sweep sweeps/pretrained.yaml, then: uv run wandb agent <sweep-id>
+program: art2/train.py
+command: [uv, run, python, -m, art2.train, --init, pretrained, --model-name, roberta-base]
+method: bayes
+metric:
+  name: val/acc
+  goal: maximize
+parameters:
+  lr:
+    distribution: log_uniform_values
+    min: 0.00001
+    max: 0.00005
+  batch_size:
+    values: [16, 32]
+  weight_decay:
+    values: [0.0, 0.01, 0.1]
+  warmup_ratio:
+    values: [0.0, 0.1]
+  epochs:
+    value: 5
